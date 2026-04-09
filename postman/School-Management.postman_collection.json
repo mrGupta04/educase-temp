@@ -1,0 +1,136 @@
+{
+  "info": {
+    "_postman_id": "8ba0517e-8d3e-4bca-bec7-011f725d43ad",
+    "name": "School Management API",
+    "description": "Postman collection for addSchool and listSchools endpoints",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Add School",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Green Valley High School\",\n  \"address\": \"123 Main Street, New Delhi\",\n  \"latitude\": 28.6139,\n  \"longitude\": 77.2090\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/addSchool",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "addSchool"
+          ]
+        },
+        "description": "Adds a school after validating required fields."
+      },
+      "response": [
+        {
+          "name": "Created",
+          "originalRequest": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Green Valley High School\",\n  \"address\": \"123 Main Street, New Delhi\",\n  \"latitude\": 28.6139,\n  \"longitude\": 77.2090\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/addSchool",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "addSchool"
+              ]
+            }
+          },
+          "status": "Created",
+          "code": 201,
+          "_postman_previewlanguage": "json",
+          "header": [],
+          "cookie": [],
+          "body": "{\n  \"message\": \"School added successfully\",\n  \"data\": {\n    \"id\": 1,\n    \"name\": \"Green Valley High School\",\n    \"address\": \"123 Main Street, New Delhi\",\n    \"latitude\": 28.6139,\n    \"longitude\": 77.209\n  }\n}"
+        }
+      ]
+    },
+    {
+      "name": "List Schools (Sorted by Distance)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/listSchools?latitude=28.6139&longitude=77.2090",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "listSchools"
+          ],
+          "query": [
+            {
+              "key": "latitude",
+              "value": "28.6139"
+            },
+            {
+              "key": "longitude",
+              "value": "77.2090"
+            }
+          ]
+        },
+        "description": "Lists all schools sorted by proximity to the provided user coordinates."
+      },
+      "response": [
+        {
+          "name": "OK",
+          "originalRequest": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/listSchools?latitude=28.6139&longitude=77.2090",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "listSchools"
+              ],
+              "query": [
+                {
+                  "key": "latitude",
+                  "value": "28.6139"
+                },
+                {
+                  "key": "longitude",
+                  "value": "77.2090"
+                }
+              ]
+            }
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "header": [],
+          "cookie": [],
+          "body": "{\n  \"message\": \"Schools fetched successfully\",\n  \"count\": 2,\n  \"user_location\": {\n    \"latitude\": 28.6139,\n    \"longitude\": 77.209\n  },\n  \"data\": [\n    {\n      \"id\": 1,\n      \"name\": \"Green Valley High School\",\n      \"address\": \"123 Main Street, New Delhi\",\n      \"latitude\": 28.6139,\n      \"longitude\": 77.209,\n      \"distance_km\": 0\n    },\n    {\n      \"id\": 2,\n      \"name\": \"City Public School\",\n      \"address\": \"45 Park Lane, Gurugram\",\n      \"latitude\": 28.4595,\n      \"longitude\": 77.0266,\n      \"distance_km\": 25.807\n    }\n  ]\n}"
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:3000"
+    }
+  ]
+}
